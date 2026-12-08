@@ -1,0 +1,412 @@
+/* =========================================================
+   El passatemps de la cutxi — estils
+   ========================================================= */
+
+@font-face {
+  font-family: "Caveat";
+  src: url("assets/fonts/caveat.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("assets/fonts/patrick-hand.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F6EFDF;
+  --sheet: #FBF6EA;
+  --granat: #863340;
+  --ink: #64483D;
+  --rosa: #E8B4BA;
+  --rosa-soft: #F7E1E2;
+  --verd: #D8E9D1;
+  --rule: rgba(100, 72, 61, .13);
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --print: "Patrick Hand", "Segoe Print", "Trebuchet MS", sans-serif;
+  /* vores "dibuixades a mà" */
+  --wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  /* 8 columnes que sempre caben a la pantalla */
+  --cell: min(48px, calc((100vw - 72px) / 8));
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { overflow-x: clip; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: var(--print);
+  font-size: 1.15rem;
+  line-height: 1.45;
+  background-color: var(--paper);
+  /* textura de paper (soroll molt suau, sense imatges externes) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .39 0 0 0 0 .28 0 0 0 0 .24 .28 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-tap-highlight-color: transparent;
+}
+
+main { padding: 18px 14px 40px; padding-top: max(18px, env(safe-area-inset-top)); }
+.screen { max-width: 560px; margin: 0 auto; }
+
+h1, h2, h3 { font-family: var(--hand); font-weight: 700; color: var(--granat); margin: 0; line-height: 1; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px dashed var(--granat); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Full de llibreta ---------- */
+.sheet {
+  position: relative;
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(to right, transparent 30px, rgba(134, 51, 64, .32) 30px, rgba(134, 51, 64, .32) 31.5px, transparent 31.5px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  border-radius: 3px 4px 3px 5px;
+  box-shadow: 0 1px 1px rgba(100, 72, 61, .08), 0 14px 28px -16px rgba(100, 72, 61, .45);
+  padding: 34px 18px 26px 44px;
+}
+
+.tape {
+  position: absolute; top: -13px; left: 50%;
+  width: 112px; height: 28px; margin-left: -56px;
+  background: rgba(232, 180, 186, .6);
+  transform: rotate(-3deg);
+  clip-path: polygon(3% 0, 97% 6%, 100% 50%, 96% 100%, 4% 94%, 0 45%);
+}
+
+.pen-note {
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  color: var(--granat);
+  line-height: 1.1;
+}
+
+.doodle { position: absolute; fill: none; stroke: var(--granat); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Botons ---------- */
+.btn {
+  border: 2px solid var(--granat);
+  border-radius: var(--wobbly);
+  background: transparent;
+  color: var(--granat);
+  font-family: var(--hand);
+  font-weight: 700;
+  min-height: 44px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn-main {
+  font-size: 2rem;
+  padding: .1em 1.1em .2em;
+  color: var(--sheet);
+  background: var(--granat);
+  box-shadow: 3px 4px 0 rgba(100, 72, 61, .35);
+  transform: rotate(-1.5deg);
+}
+.btn-main:hover { transform: rotate(-1.5deg) translateY(-1px); }
+.btn-main:active { transform: rotate(-1.5deg) translate(2px, 3px); box-shadow: 1px 1px 0 rgba(100, 72, 61, .35); }
+.btn-small { font-size: 1.35rem; padding: .05em .9em .15em; }
+.btn-small:active { transform: translate(1px, 2px); }
+.btn-danger { background: var(--granat); color: var(--sheet); }
+
+.link-btn {
+  background: none; border: 0; padding: 10px 6px; min-height: 44px;
+  font-family: var(--hand); font-size: 1.4rem; color: var(--ink);
+  text-decoration: underline wavy rgba(100, 72, 61, .45); text-underline-offset: 5px;
+}
+
+.ico { width: 1.25em; height: 1.25em; vertical-align: -.25em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* =========================================================
+   Benvinguda
+   ========================================================= */
+.welcome-sheet { margin-top: 22px; transform: rotate(-.6deg); padding-top: 40px; padding-bottom: 34px; }
+.date {
+  margin: 0;
+  font-family: var(--hand); font-size: 1.45rem; color: var(--granat);
+  transform: rotate(-2deg); display: inline-block;
+}
+.welcome-sheet h1 { font-size: clamp(2.7rem, 12.5vw, 3.9rem); margin-top: .25em; letter-spacing: -.5px; }
+.swoosh { display: block; width: 72%; height: 16px; margin: 2px 0 6px; fill: none; stroke: var(--rosa); stroke-width: 3; stroke-linecap: round; }
+.subtitle { font-family: var(--hand); font-size: 1.75rem; margin: 0 0 .5em; }
+.message { margin: 0 0 1.3em; font-size: 1.2rem; line-height: 32px; }
+.start-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.note-start { transform: rotate(-4deg); }
+.note-pd { margin: 1.4em 0 0; font-size: 1.15rem; color: var(--ink); opacity: .85; transform: rotate(-1deg); }
+.d-heart-1 { width: 26px; height: 26px; right: 18px; top: 22px; transform: rotate(14deg); }
+.d-heart-2 { width: 16px; height: 16px; right: 48px; top: 48px; transform: rotate(-12deg); stroke: var(--rosa); stroke-width: 2.2; }
+.d-star { width: 22px; height: 22px; right: 22px; bottom: 22px; transform: rotate(8deg); stroke: var(--ink); opacity: .55; }
+
+#welcome.leaving { animation: page-out .45s ease-in forwards; }
+#game.entering { animation: page-in .55s ease-out; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-18px) rotate(-2deg); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* =========================================================
+   Joc
+   ========================================================= */
+.game-head { text-align: center; margin-bottom: 18px; }
+.kicker {
+  margin: 0 auto 10px; padding: 4px 0;
+  font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+  border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink);
+}
+.game-head h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
+.progress { margin-top: 6px; font-family: var(--hand); font-size: 1.4rem; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; }
+.progress-hearts { display: inline-flex; gap: 3px; }
+.progress-hearts svg { width: 20px; height: 20px; fill: none; stroke: var(--granat); stroke-width: 1.8; transition: fill .3s; }
+.progress-hearts svg.on { fill: var(--granat); }
+
+.board { padding: 26px 14px 22px 40px; }
+
+/* ---------- Pista activa (post-it) ---------- */
+.clue-card {
+  position: relative;
+  background: var(--rosa-soft);
+  padding: 10px 14px 12px;
+  margin: 0 0 16px;
+  border-radius: 2px 2px 14px 2px;
+  box-shadow: 0 6px 12px -8px rgba(100, 72, 61, .5);
+  transform: rotate(.5deg);
+  scroll-margin-top: 10px;
+}
+.clue-head { margin: 0; font-family: var(--hand); font-size: 1.35rem; color: var(--granat); font-weight: 700; }
+.clue-len { font-weight: 400; color: var(--ink); font-size: 1.15rem; }
+.clue-text { margin: 2px 0 4px; font-size: 1.2rem; line-height: 1.35; }
+.solved-note { margin: 0; font-family: var(--hand); font-size: 1.4rem; color: #3f6a35; font-weight: 700; }
+.hint-btn {
+  background: none; border: 0; padding: 6px 0; min-height: 44px;
+  font-family: var(--hand); font-size: 1.35rem; color: var(--granat);
+  text-decoration: underline dotted rgba(134, 51, 64, .6); text-underline-offset: 4px;
+}
+.hint-box { border-top: 1.5px dashed rgba(134, 51, 64, .35); margin-top: 6px; padding-top: 6px; }
+.hint-text { margin: 0 0 8px; font-family: var(--hand); font-size: 1.45rem; line-height: 1.15; color: var(--granat); }
+
+/* ---------- Graella ---------- */
+.grid { width: calc(var(--cell) * 8); margin: 0 auto; padding: 4px 0 0 2px; }
+.row { display: flex; position: relative; }
+.row + .row { margin-top: -2px; }
+.cell {
+  position: relative;
+  width: var(--cell); height: var(--cell);
+  flex: none;
+  background: #FFFCF4;
+  transition: background-color .25s ease;
+}
+.cell + .cell { margin-left: -2px; }
+/* línia "a mà": cada casella està un pèl torta */
+.cell::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border: 2px solid var(--ink);
+  border-radius: 2px 3px 2px 4px;
+  transform: rotate(var(--tilt, 0deg));
+}
+.cell.first { background: var(--rosa); }
+.row.active .cell:not(.first) { background: #FBEBE9; }
+.cell:focus-within::after {
+  content: ""; position: absolute; inset: 3px; z-index: 2; pointer-events: none;
+  border: 2.5px solid var(--granat); border-radius: 3px 5px 3px 6px;
+}
+.cell input {
+  position: relative; z-index: 1;
+  width: 100%; height: 100%;
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; outline: none;
+  text-align: center; text-transform: uppercase;
+  font-family: var(--hand); font-weight: 700;
+  font-size: max(17px, calc(var(--cell) * .68));
+  color: var(--ink); caret-color: var(--granat);
+  -webkit-appearance: none; appearance: none;
+}
+.num {
+  position: absolute; z-index: 3; top: 1px; left: 4px;
+  font-size: max(10px, calc(var(--cell) * .24)); line-height: 1;
+  color: var(--granat); pointer-events: none;
+}
+.cell.revealed input {
+  color: var(--granat);
+  /* puntet de "lletra regalada" */
+  background: radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), rgba(134, 51, 64, .6) 2.5px, transparent 3px);
+}
+
+.row.solved .cell { background: var(--verd); }
+.row.solved .cell.first { background: var(--verd); box-shadow: inset 0 0 0 4px var(--rosa); }
+.row.solved input { color: #3d3a2a; }
+.row.just-solved .cell { animation: pop .5s ease both; animation-delay: calc(var(--i) * 55ms); }
+.row.wrong { animation: shake .4s ease; }
+.cell.pop { animation: pop .45s ease; }
+
+/* final: la primera columna s'il·lumina */
+.grid.complete .row .cell.first.glow { background: var(--granat); box-shadow: none; animation: pop .5s ease; }
+.grid.complete .cell.first.glow input { color: var(--sheet); }
+.grid.complete .cell.first.glow .num { color: var(--sheet); }
+
+@keyframes pop { 40% { transform: scale(1.13) rotate(-2deg); } 100% { transform: none; } }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+/* ---------- Missatges a boli ---------- */
+.toast {
+  min-height: 2.4rem; margin: 10px 0 0;
+  text-align: center; font-family: var(--hand); font-size: 1.65rem; font-weight: 700; color: var(--granat);
+  opacity: 0;
+}
+.toast.show { animation: scribble 2.8s ease forwards; }
+@keyframes scribble {
+  0% { opacity: 0; transform: translateY(6px) rotate(-4deg) scale(.9); }
+  12%, 82% { opacity: 1; transform: rotate(-2deg); }
+  100% { opacity: 0; transform: rotate(-2deg) translateY(-4px); }
+}
+.note-pink { margin: 0 0 6px; font-size: 1.2rem; transform: rotate(-2deg); opacity: .9; }
+.grid.complete ~ .note-pink { display: none; }
+
+/* ---------- Paraula secreta ---------- */
+.secret { text-align: center; margin: 4px 0 18px; }
+.secret-label { margin: 0 0 8px; font-family: var(--hand); font-size: 1.55rem; color: var(--ink); }
+.slots { display: flex; justify-content: center; gap: 6px; }
+.slot {
+  width: calc(var(--cell) * 1.15); height: calc(var(--cell) * 1.15);
+  display: grid; place-items: center;
+  font-family: var(--hand); font-weight: 700; font-size: calc(var(--cell) * .8);
+  color: transparent;
+  border: 2px dashed rgba(134, 51, 64, .4); border-radius: 4px 6px 3px 7px;
+}
+.slot:nth-child(odd) { transform: rotate(-2deg); }
+.slot:nth-child(even) { transform: rotate(2deg); }
+.slot.landed { color: var(--sheet); background: var(--granat); border: 2px solid var(--granat); }
+.secret-note { margin: 8px 0 0; opacity: 0; transition: opacity .8s .4s; transform: rotate(-2deg); }
+.secret.done .secret-note { opacity: 1; }
+
+.fly {
+  position: fixed; z-index: 60; transform-origin: 0 0;
+  display: grid; place-items: center;
+  background: var(--granat); color: var(--sheet);
+  font-family: var(--hand); font-weight: 700; border-radius: 4px;
+  box-shadow: 0 8px 16px -6px rgba(100, 72, 61, .5);
+}
+
+/* ---------- Llista de pistes ---------- */
+.clues h3 { font-size: 1.9rem; margin: 6px 0 4px; }
+.clue-list { list-style: none; margin: 0; padding: 0; }
+.clue-list button {
+  width: 100%; min-height: 44px; text-align: left;
+  display: grid; grid-template-columns: auto 1fr; gap: 6px; align-items: start;
+  background: none; border: 0; padding: 6px 6px;
+  border-radius: var(--wobbly);
+  font-size: 1.08rem; line-height: 1.35; color: var(--ink);
+}
+.clue-list .n { min-width: 1.2rem; white-space: nowrap; font-family: var(--hand); font-weight: 700; font-size: 1.3rem; color: var(--granat); line-height: 1.1; }
+.clue-list button.current { background: rgba(232, 180, 186, .35); }
+.clue-list button.done .t { text-decoration: line-through; text-decoration-color: rgba(134, 51, 64, .7); text-decoration-thickness: 2px; opacity: .7; }
+.clue-list button.done .n::after { content: " ✓"; }
+
+/* =========================================================
+   Carta final
+   ========================================================= */
+.sheet.letter {
+  margin-top: 34px; padding: 40px 20px 26px 46px;
+  transform: rotate(.4deg);
+  background-image:
+    linear-gradient(to bottom, transparent calc(33.3% - 1px), rgba(100, 72, 61, .09) calc(33.3% - 1px), transparent calc(33.3% + 2px), transparent calc(66.6% - 1px), rgba(100, 72, 61, .09) calc(66.6% - 1px), transparent calc(66.6% + 2px)),
+    linear-gradient(to right, transparent 30px, rgba(134, 51, 64, .32) 30px, rgba(134, 51, 64, .32) 31.5px, transparent 31.5px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+}
+.letter h2 { font-size: clamp(2rem, 8.6vw, 2.6rem); margin-bottom: 8px; }
+.letter p { margin: 0 0 32px; font-family: var(--hand); font-size: 1.6rem; line-height: 32px; }
+.letter p:last-child { margin-bottom: 0; }
+.letter .love { font-weight: 700; color: var(--granat); }
+.letter .sign { text-align: right; font-size: 1.8rem; margin-right: 6px; }
+.letter.unfold { transform-origin: 50% 0; animation: unfold 1.4s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes unfold {
+  0% { opacity: 0; transform: perspective(900px) rotateX(-90deg) scaleY(.35); filter: brightness(.9); }
+  35% { opacity: 1; transform: perspective(900px) rotateX(-40deg) scaleY(.7); }
+  65% { transform: perspective(900px) rotateX(10deg) scaleY(1.02); filter: none; }
+  85% { transform: perspective(900px) rotateX(-3deg); }
+  100% { transform: rotate(.4deg); }
+}
+
+.heart-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 18px; }
+.love-heart {
+  width: 76px; height: 76px; padding: 6px;
+  background: none; border: 0; border-radius: 50%;
+  animation: beat 1.8s ease-in-out infinite;
+}
+.love-heart svg { width: 100%; height: 100%; fill: var(--granat); stroke: var(--ink); stroke-width: .8; }
+.love-heart:active { transform: scale(.9); }
+@keyframes beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.08); } }
+
+/* ---------- Peu ---------- */
+.foot { text-align: center; margin-top: 26px; }
+.foot .pen-note { margin: 2px 0 0; font-size: 1.15rem; color: var(--ink); opacity: .8; }
+
+/* ---------- Diàleg de confirmació ---------- */
+.confirm { border: 0; max-width: min(92vw, 420px); padding: 30px 20px 22px 44px; color: var(--ink); }
+.confirm::backdrop { background: rgba(100, 72, 61, .35); }
+.confirm p { margin: 0 0 12px; }
+.confirm-title { font-family: var(--hand); font-size: 1.8rem; font-weight: 700; color: var(--granat); line-height: 1.1; }
+.confirm-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+
+/* =========================================================
+   Efectes (cors, confeti)
+   ========================================================= */
+.fx { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; }
+.fx svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+
+.float-heart {
+  position: fixed; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+  color: var(--granat);
+  animation: float-up var(--d, 1.2s) ease-out forwards;
+}
+.float-heart.soft { color: #C9707C; }
+@keyframes float-up {
+  0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--s, 1)) rotate(var(--rot, 0deg)); }
+}
+
+.confetti {
+  position: fixed; top: -24px; width: 9px; height: 13px;
+  background: var(--c); color: var(--c);
+  border-radius: 1px;
+  animation: fall var(--d) linear var(--delay) both;
+}
+.confetti.heart { background: none; width: 16px; height: 16px; }
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0) scale(var(--s)); }
+  100% { transform: translate(var(--dx), 110vh) rotate(var(--r)) scale(var(--s)); }
+}
+
+/* ---------- Pantalles més amples ---------- */
+@media (min-width: 600px) {
+  main { padding-top: 40px; }
+  .board { padding: 30px 30px 26px 56px; }
+  .sheet { background-image:
+    linear-gradient(to right, transparent 38px, rgba(134, 51, 64, .32) 38px, rgba(134, 51, 64, .32) 39.5px, transparent 39.5px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px); }
+  .welcome-sheet, .letter { padding-left: 60px; padding-right: 32px; }
+}
+
+/* ---------- Menys moviment ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .toast.show { animation: none; opacity: 1; }
+  .fx .float-heart.calm { animation: calm-fade 1.4s ease forwards !important; }
+}
+@keyframes calm-fade {
+  0%, 100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) * .6)); }
+  30%, 70% { opacity: 1; transform: translate(var(--dx), calc(var(--dy) * .6)); }
+}

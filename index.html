@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F6EFDF">
+  <title>El passatemps de la cutxi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23863340' d='M12 20.5c-.4-.3-7.6-4.7-9.3-9.4C1.4 7.6 3.5 4.3 6.8 4.1c2.2-.1 3.9 1.3 5.2 3.3 1.4-2.1 3.1-3.5 5.4-3.3 3.4.3 5.2 3.9 3.7 7.3-1.9 4.5-8.6 8.8-9.1 9.1z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Dibuixets reutilitzables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5c-.4-.3-7.6-4.7-9.3-9.4C1.4 7.6 3.5 4.3 6.8 4.1c2.2-.1 3.9 1.3 5.2 3.3 1.4-2.1 3.1-3.5 5.4-3.3 3.4.3 5.2 3.9 3.7 7.3-1.9 4.5-8.6 8.8-9.1 9.1z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.2 17.6h5.7M10 20.6h4.1M12 3.1c-3.5 0-6.1 2.6-6 5.9.1 2.2 1.3 3.5 2.4 4.7.7.8 1 1.7 1 2.6h5.2c0-1 .4-1.9 1.1-2.6 1.1-1.2 2.3-2.5 2.3-4.8 0-3.2-2.6-5.8-6-5.8z"/><path d="M12.1 6.4c-1.5 0-2.8 1.1-3 2.6"/><path d="M3 4.2 4.6 5.4M21 4.1 19.3 5.3M12 .6v1.2"/></symbol>
+    <symbol id="i-swoosh" viewBox="0 0 200 16"><path d="M3 11c30-6 62-8 96-6 30 1 58 3 98-1" /><path d="M20 14c40-4 90-5 150-2" /></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.4 6.3 6.9.4-5.3 4.3 1.8 6.7L12 16.5l-5.8 3.7 1.8-6.7L2.7 9.2l6.9-.4z"/></symbol>
+  </svg>
+
+  <main>
+    <!-- ============ BENVINGUDA ============ -->
+    <section id="welcome" class="screen" aria-labelledby="welcome-title">
+      <article class="sheet welcome-sheet">
+        <span class="tape" aria-hidden="true"></span>
+        <svg class="doodle d-heart-1" aria-hidden="true"><use href="#i-heart"/></svg>
+        <svg class="doodle d-heart-2" aria-hidden="true"><use href="#i-heart"/></svg>
+        <svg class="doodle d-star" aria-hidden="true"><use href="#i-star"/></svg>
+
+        <p class="date">16 de desembre de 2026</p>
+        <h1 id="welcome-title">El passatemps de la cutxi</h1>
+        <svg class="swoosh" aria-hidden="true"><use href="#i-swoosh"/></svg>
+        <p class="subtitle">Quant en saps de nosaltres?</p>
+        <p class="message">Bon dia, amor! Com que sé que t'encanten els mots encreuats, avui t'he preparat uns de molt especials. Aquest cop, però, les preguntes són sobre nosaltres. A veure si les encertes totes sense fer trampes! ❤️</p>
+        <div class="start-wrap">
+          <button id="start" class="btn btn-main" type="button">Comencem?</button>
+          <span class="pen-note note-start" aria-hidden="true">← prem aquí, xuxi</span>
+        </div>
+        <p class="pen-note note-pd">p.d. no val buscar-ho a Google 😜</p>
+      </article>
+    </section>
+
+    <!-- ============ JOC ============ -->
+    <section id="game" class="screen" hidden aria-labelledby="game-title">
+      <header class="game-head">
+        <p class="kicker">Passatemps n.º 16 · Edició especial «nosaltres»</p>
+        <h2 id="game-title">El passatemps de la cutxi</h2>
+        <div class="progress">
+          <span id="progress-hearts" class="progress-hearts" aria-hidden="true"></span>
+          <span id="progress-text" aria-live="polite">0 de 5 paraules resoltes</span>
+        </div>
+      </header>
+
+      <article class="sheet board">
+        <div id="clue-card" class="clue-card">
+          <p class="clue-head"><span id="clue-num">1</span> horitzontal <span id="clue-len" class="clue-len"></span></p>
+          <p id="clue-text" class="clue-text"></p>
+          <p id="solved-note" class="solved-note" hidden>✓ Resolta!</p>
+          <button id="hint-btn" class="hint-btn" type="button">
+            <svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg> Necessites una pista?
+          </button>
+          <div id="hint-box" class="hint-box" hidden>
+            <p class="hint-text"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg> <span id="hint-text"></span></p>
+            <button id="reveal-btn" class="btn btn-small" type="button">Revela'm una lletra</button>
+          </div>
+        </div>
+
+        <div id="grid" class="grid" aria-label="Graella del passatemps"></div>
+        <p id="toast" class="toast" role="status"></p>
+
+        <section id="secret" class="secret" hidden>
+          <p class="secret-label">La paraula secreta és...</p>
+          <p class="visually-hidden" id="secret-word"></p>
+          <div id="slots" class="slots" aria-hidden="true"></div>
+          <p class="pen-note secret-note" aria-hidden="true">(quina casualitat, eh?)</p>
+        </section>
+
+        <p class="pen-note note-pink" aria-hidden="true">* les caselles roses amaguen un secret...</p>
+
+        <section class="clues" aria-labelledby="clues-title">
+          <h3 id="clues-title">Horitzontals</h3>
+          <ol id="clue-list" class="clue-list"></ol>
+        </section>
+      </article>
+
+      <article id="letter" class="sheet letter" hidden aria-labelledby="letter-title">
+        <span class="tape" aria-hidden="true"></span>
+        <h2 id="letter-title"></h2>
+        <div id="letter-body"></div>
+        <div class="heart-wrap">
+          <button id="love-heart" class="love-heart" type="button" aria-label="Prem el cor">
+            <svg aria-hidden="true"><use href="#i-heart"/></svg>
+          </button>
+          <span class="pen-note" aria-hidden="true">prem-me ↑</span>
+        </div>
+      </article>
+
+      <footer class="foot">
+        <button id="reset" class="link-btn" type="button">↺ Tornar a començar</button>
+        <p class="pen-note">fet a mà (i amb codi) per en Bernat</p>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="confirm" class="sheet confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <p id="confirm-title" class="confirm-title">Segur que vols tornar a començar?</p>
+      <p>S'esborraran totes les lletres i el progrés d'aquesta partida.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-small" value="no" autofocus>No, continuo jugant</button>
+        <button id="confirm-yes" class="btn btn-small btn-danger" value="yes">Sí, esborra-ho</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="fx" class="fx" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
