@@ -25,11 +25,8 @@ Per provar-ho des de zero: botó «Tornar a començar» (al peu de la pàgina) o
 ## Publicar a GitHub Pages
 
 1. Crea un repositori nou a GitHub anomenat `passatemps-1612` (ha de ser **públic** si el teu compte és gratuït).
-2. Des d'aquesta carpeta:
+2. Des d'aquesta carpeta (el repositori local ja està creat i amb el primer commit a `main`):
    ```bash
-   git init -b main
-   git add .
-   git commit -m "Passatemps del dia 16"
    git remote add origin https://github.com/EL-TEU-USUARI/passatemps-1612.git
    git push -u origin main
    ```
